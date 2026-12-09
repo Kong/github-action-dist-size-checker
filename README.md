@@ -25,7 +25,7 @@ where
 
 Both `errorLimit` and `warningLimit` needs to be specified in megabytes `MB` or kilobytes `KB`.
 
-The size is the sum of the file sizes in bytes (source maps excluded), reported in KB of 1024 bytes. It is not disk usage, so it is the same on every filesystem and operating system.
+The size is the sum of the file sizes in bytes (source maps excluded), reported in KB of 1024 bytes. It is not disk usage, so it does not change with the filesystem. The action needs GNU `du` (Linux runners).
 
 - in your yaml workflow , after the build step:
 
