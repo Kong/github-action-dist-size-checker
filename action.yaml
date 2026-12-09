@@ -72,10 +72,11 @@ runs:
           fi
 
 
-          # get the size of the dist folder
-          distSize=$(du  -sk --exclude="*.map" "${distFolder}"/|cut -d$'\t' -f 1)
-          # when on mac
-          #distSize=$(du  -sk -I "*.map" "${distFolder}"/|cut -d$'\t' -f 1)
+          # get the size of the dist folder: the bytes in its files, excluding source maps, in KB
+          # (1024 bytes, rounded up). du reports allocated disk blocks, which vary with the
+          # filesystem and with when it is measured; find, cat and wc behave the same on Linux and macOS.
+          distBytes=$(find "${distFolder}" -type f ! -name "*.map" -exec cat {} + | wc -c)
+          distSize=$(( (distBytes + 1023) / 1024 ))
 
           echo "${pkgName}: warningLimit: ${warningLimit}${warningLimitUnit} (${warningLimitKB}KB) errorLimit: ${errorLimit}${errorLimitUnit} (${errorLimitKB}KB) distSize: ${distSize}KB"
 
