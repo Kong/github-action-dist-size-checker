@@ -2,7 +2,7 @@
 
 # Summary
 
-- compare size if the `dist/` folder (excluding source map files), which the error and warning limits defined in `package.json`. If dist/ size is bigger - show error and cancel workflow or show warning.
+- compare size of the `dist/` folder (excluding source map files) with the error and warning limits defined in `package.json`. If dist/ size is bigger - show error and cancel workflow or show warning.
 - works with mono-repositories (require each project's package.json to define its own limits)
 
 ## Usage
@@ -19,11 +19,11 @@
 where
 ||  |
 | -------- | ------- |
-**distFolder** | relative path to folder where assets are build (default `dist/`)
-**warningLimit**| when size of assets in the `distFolder` exceeds this limit - github warning is produced. When this property is not specified, warning is producded when dist dist/ size greater of equal 90% for errorLimit
+**distFolder** | relative path to folder where assets are built (default `dist/`)
+**warningLimit**| when size of assets in the `distFolder` exceeds this limit - github warning is produced. When this property is not specified, warning is produced when dist/ size is greater than or equal to 90% of errorLimit
 **errorLimit**| when size of assets in the `distFolder` exceeds this limit - github error is produced
 
-Both `errorLimit` and `warningLimit` needs to be specified in megabytes `MB` or kilobytes `KB`.
+Both `errorLimit` and `warningLimit` need to be specified in megabytes `MB` or kilobytes `KB`.
 
 The size is the sum of the file sizes in bytes (source maps excluded), reported in KB of 1024 bytes. It is not disk usage, so it does not change with the filesystem. The action needs GNU `du` (Linux runners).
 

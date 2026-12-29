@@ -1,5 +1,5 @@
 name: 'Dist Size Checker'
-description: 'Checks the size of the dist folder and compare with limits defined'
+description: 'Checks the size of the dist folder and compares it with the limits defined'
 inputs:
   dist-folder:
     description: 'The folder to check size for, relative to package.json file'
@@ -36,7 +36,7 @@ runs:
 
           # check if distFolder present, if not skip
           if [[ ! -d "${distFolder}" ]]; then
-            echo "${pkgName}: distFolder \"$distFolder\" does not exists, skipping..."
+            echo "${pkgName}: distFolder \"$distFolder\" does not exist, skipping..."
             continue
           fi
 
@@ -80,11 +80,11 @@ runs:
 
           echo "${pkgName}: warningLimit: ${warningLimit}${warningLimitUnit} (${warningLimitKB}KB) errorLimit: ${errorLimit}${errorLimitUnit} (${errorLimitKB}KB) distSize: ${distSize}KB"
 
-          # produce error if the size if the actual size exceeds error limit
+          # produce error if the actual size exceeds error limit
           if [[ ! -z "${errorLimit}"  &&  "${distSize}" -ge "${errorLimitKB}" ]]; then
               echo "::error title=Dist Size Checker::For the package ${pkgName} produced \"dist/\" size ${distSize}KB exceeds max limit of ${errorLimit}${errorLimitUnit}."
               needsExit="true"
-          # produce warning if the size if the actual size exceeds warning limit
+          # produce warning if the actual size exceeds warning limit
           elif [[ ! -z "${warningLimit}"  &&  "${distSize}" -ge "${warningLimitKB}" ]]; then
               if [[ ${warningLimitSpecified} == "true" ]]; then
                 echo "::warning title=Dist Size Checker::For the package ${pkgName} produced \"dist/\" size ${distSize}KB exceeds warning limit of ${warningLimit}${warningLimitUnit}."
